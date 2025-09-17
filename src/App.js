@@ -1,4 +1,4 @@
-import {useEffect} from 'react';
+import {useEffect, useState} from 'react';
 
 import './App.css';
 import SearchIcon from './search.svg'
@@ -19,13 +19,13 @@ const movie1 = {
 
 const App = () => {
 
-    ///after test with static variables movie1 we want to
+    const [movies, setMovies] = useState([]); 
     
     const searchMovies = async (title) => {
         const response = await fetch(`${API_URL}&s=${title}`); //await for title then fetch external API data and title 
         const data = await response.json();
  
-        console.log(data.Search); //get same consolelog movies to <Movie movie1/> so we can map over them
+        setMovies(data.Search);  //replaced console.log with setMovies 
     }
 
     useEffect(() => {
@@ -48,10 +48,22 @@ const App = () => {
                     onClick={() => {}}
                 />
             </div>
+
+            {
+                movies?.length > 0 
+                ? (
+                    <div className="container">
+                        {movies.map((movie) => (<MovieCard movie={movie}/>))}
+                    </div>
+                ) :
+                (
+                    <div className = 'empty'>
+                        <h2>No movies found</h2>
+                    </div>
+                )
+            }
             
-            <div className="container">
-                <MovieCard movie1={movie1}/>
-            </div>
+            
         
         </div>
     );
