@@ -1,6 +1,21 @@
-import React from 'react';
+import {useEffect} from 'react';
+
+// f3aebbe0
+
+const API_URL = 'https://www.omdbapi.com?apikey=f3aebbe0'
 
 const App = () => {
+    
+    const searchMovies = async (title) => {
+        const response = await fetch(`${API_URL}&s=${title}`);
+        const data = await response.json();
+
+    }
+
+    useEffect(() => {
+        searchMovies("Spiderman");
+    }, []); 
+    
     return(
         <h1>App</h1>
     );
