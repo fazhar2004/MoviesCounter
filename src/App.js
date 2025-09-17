@@ -7,6 +7,15 @@ import SearchIcon from './search.svg'
 
 const API_URL = 'https://www.omdbapi.com?apikey=f3aebbe0'
 
+const movie1 =   {
+    "Title": "Spiderman the Verse",
+    "Year": "2019–",
+    "imdbID": "tt12122034",
+    "Type": "series",
+    "Poster": "https://m.media-amazon.com/images/M/MV5BNDBjNWY3OWYtMjk2ZS00NjA2LWE0NzAtOWQxNzBhNjZlMGYyXkEyXkFqcGc@._V1_SX300.jpg"
+}
+
+
 const App = () => {
     
     const searchMovies = async (title) => {
@@ -32,13 +41,24 @@ const App = () => {
                 />
                 <img 
                     src={SearchIcon}
-                    alt='search'
+                    alt="search"
                     onClick={() => {}}
                 />
             </div>
             
             <div className="container">
+                <div className="movie">
+                    <div>
+                        <p>{movie1.Year}</p>
+                    </div>
 
+                    <div>
+                        <img
+                        src = {movie1.Poster} 
+                        alt={movie1.Title}
+                        />
+                    </div>
+                </div>
             </div>
         
         </div>
