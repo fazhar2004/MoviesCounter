@@ -21,7 +21,27 @@ const App = () => {
     }, []); 
     
     return(
-        <h1>App</h1>
+        <div className = "app">
+            <h1>MoviesCounter</h1>
+
+            <div className="search">
+                <input 
+                    placeholder='Search for movies'
+                    value="Superman"
+                    onChange={() => {}}
+                />
+                <img 
+                    src={SearchIcon}
+                    alt='search'
+                    onClick={() => {}}
+                />
+            </div>
+            
+            <div className="container">
+
+            </div>
+        
+        </div>
     );
 }
 
