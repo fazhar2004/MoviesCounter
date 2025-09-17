@@ -18,12 +18,14 @@ const movie1 = {
 
 
 const App = () => {
+
+    ///after test with static variables movie1 we want to
     
     const searchMovies = async (title) => {
-        const response = await fetch(`${API_URL}&s=${title}`);
+        const response = await fetch(`${API_URL}&s=${title}`); //await for title then fetch external API data and title 
         const data = await response.json();
  
-        console.log(data.Search);
+        console.log(data.Search); //get same consolelog movies to <Movie movie1/> so we can map over them
     }
 
     useEffect(() => {
