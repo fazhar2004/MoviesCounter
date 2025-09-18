@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import react, {useEffect, useState} from 'react';
 
 import './App.css';
 import SearchIcon from './search.svg'
@@ -8,13 +8,6 @@ import MovieCard from './MovieCard'
 
 const API_URL = 'https://www.omdbapi.com?apikey=f3aebbe0'
 
-const movie1 = {
-    "Title": "Italian Spiderman",
-    "Year": "2007",
-    "imdbID": "tt2705436",
-    "Type": "movie",
-    "Poster": "https://m.media-amazon.com/images/M/MV5BYWNiMmNlNmQtZTI2MS00MzAxLTgxM2QtNDY3ZGQxNDMwZDgzXkEyXkFqcGc@._V1_SX300.jpg"
-}
 
 
 const App = () => {
@@ -68,7 +61,6 @@ const App = () => {
             }
             
             
-        
         </div>
     );
 }
